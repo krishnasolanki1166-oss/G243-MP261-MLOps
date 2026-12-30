@@ -1,0 +1,15 @@
+# One free Docker service serves the dashboard and prediction API.
+# Render's free web service sleeps after inactivity; no paid resources are defined.
+services:
+  - type: web
+    name: g243-mp261-milkroute
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: RUNTIME_BACKEND
+        value: render

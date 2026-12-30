@@ -1,0 +1,20 @@
+data:
+  train_path: data/raw/train.csv
+  later_path: data/raw/later.csv
+  holdout_path: data/raw/holdout_features.csv
+  target: litres_per_day
+  random_state: 42
+model:
+  candidates:
+    - name: baseline
+      type: dummy
+
+    - name: random_forest
+      type: random_forest
+
+    - name: extra_trees
+      type: extra_trees
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: G243_MP261_Stage2
